@@ -35,19 +35,18 @@ Because public datasets cannot expose private device/IP graphs or live checkout 
 
 ## Track C: First-party fraud, credit bust-out & friendly fraud (simulated bank cohort)
 
-In **third-party fraud (ATO)**, a thief uses a new device or strange location. In **first-party fraud**, the genuine cardholder (or an aged synthetic identity) uses their **own phone, home IP, and passes MFA**, so legacy ATO rules fail completely.
+In **third-party fraud (ATO)**, a thief uses a new device or strange location. In **first-party fraud**, the genuine cardholder (or an aged synthetic identity) uses their **own phone, home IP, and passes MFA**. I built this **24,000-account simulated card cohort** (with deliberate overlap from financially stressed honest customers and frequent online shoppers) specifically to demonstrate **why device/IP ATO rules miss first-party fraud by design**, not as a performance claim on real bank records:
 
-On a **24,000-account simulated card portfolio** (with deliberate hard-negative overlap from financially stressed honest customers and frequent online shoppers who legitimately dispute orders), evaluated out-of-time at a **1.0% false-positive cap**:
-
-| Model (Simulated OOT, 1.0% FP Cap) | Third-Party ATO Recall | Credit Bust-Out Recall | Friendly Fraud Recall | Sleeper Synthetic Recall | Overall Net Value |
+| Model (Simulated OOT, 1.0% FP Cap, Flat $85 FP Cost / 75% Recovery) | Third-Party ATO Recall | Credit Bust-Out Recall | Friendly Fraud Recall | Sleeper Synthetic Recall | Flat-Action Net Value |
 |---|---:|---:|---:|---:|---:|
 | Legacy Third-Party ATO Model | **83.3%** | 0.0% | 0.0% | 0.0% | $86.2k |
 | **Unified First + Third Party Strategy** | 64.4% | **90.9%** | **46.2%** | **80.0%** | **$555.1k** |
 
-- **Real-world strategy nuance:** Friendly-fraud recall sits at **46.2%** (not 95%+) because honest heavy shoppers also file legitimate disputes from home devices. Meanwhile, crowding ATO and bust-out into one shared 1% alert queue slightly trims ATO recall (83.3% to 64.4%), showing why banks run **separate specialized queues with tailored actions**:
+- **Why the targeted queues below sum to $597.1k vs $555.1k above:** The table above applies one flat cost/recovery rule ($85 FP cost, 75% recovery) to compare the two scores apples-to-apples (**$555.1k**). Routing each flagged account to the right bank control lowers false-positive cost ($18 for dispute representment, $45 for a temporary ACH hold) and improves bust-out recovery (82%), adding **+$41.9k** to reach **$597.1k** combined:
   - **Credit Freeze & ACH Float Hold (Bust-Out):** 84 routed (81 TP / 3 FP, $45 FP cost), delivering **$478.5k net saved**.
   - **Hard Decline & Card Reissue (ATO):** 116 routed (63 TP / 53 FP, $135 FP cost), delivering **$91.8k net saved**.
   - **Automated Dispute Representment (Friendly Fraud):** 72 routed (34 TP / 38 FP, $18 FP cost using matched-device evidence), delivering **$26.8k net saved**.
+- **Real-world strategy nuance:** Friendly-fraud recall stays modest (**46.2%**) because honest heavy shoppers also dispute orders from home devices, and crowding ATO and bust-out into one shared 1% queue slightly trims ATO recall (83.3% to 64.4%), showing why banks run separate queues by typology.
 
 <p align="center"><img src="outputs/charts/05_first_party_bustout_and_friendly_fraud.png" alt="Simulated first-party bust-out and friendly fraud recall and bank treatment matrix" width="740"></p>
 
