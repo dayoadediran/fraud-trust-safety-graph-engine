@@ -1,0 +1,4 @@
+treatment_action,accounts_routed,true_fraud_caught,false_positives,fp_unit_cost_usd,dollars_saved_usd,fp_cost_usd,net_value_usd
+Hard_Decline_And_StepUp_Reissue,116,63,53,135.0,98908.0,7155.0,91753.0
+Credit_Line_Freeze_And_ACH_Hold,84,81,3,45.0,478605.0,135.0,478470.0
+Automated_Dispute_Representment,72,34,38,18.0,27511.0,684.0,26827.0

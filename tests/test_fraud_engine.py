@@ -6,6 +6,7 @@ import numpy as np
 
 from fraud_engine.adversarial_ring_graph import run_adversarial_ring_benchmark
 from fraud_engine.contextual_bandit import run_adaptive_friction_bandit_benchmark
+from fraud_engine.first_party_fraud import run_first_party_fraud_benchmark
 from fraud_engine.pu_learning import evaluate_siu_capacity_curve, fit_elkan_noto_pu_calibration
 
 
@@ -48,3 +49,17 @@ def test_contextual_bandit_adapts_under_attack_drift():
     bandit_val = float(pol.loc["3_Online_LinUCB_Contextual_Bandit", "total_net_value_usd"])
     single_val = float(pol.loc["1_Static_Single_Threshold_Block", "total_net_value_usd"])
     assert bandit_val > single_val
+
+
+
+def test_first_party_strategy_beats_legacy_ato_on_bustout_and_disputes():
+    res = run_first_party_fraud_benchmark(n_accounts=8000, seed=11)
+    comp = res.model_summary.set_index("model")
+    ato_1p = float(comp.loc["Legacy_Third_Party_ATO_Model", "first_party_recall_at_1pct_fpr_pct"])
+    uni_1p = float(comp.loc["Unified_First_And_Third_Party_Model", "first_party_recall_at_1pct_fpr_pct"])
+    ato_net = float(comp.loc["Legacy_Third_Party_ATO_Model", "net_value_usd"])
+    uni_net = float(comp.loc["Unified_First_And_Third_Party_Model", "net_value_usd"])
+
+    assert uni_1p > ato_1p + 30.0, f"Expected unified strategy to beat ATO-only on first-party fraud: {uni_1p} vs {ato_1p}"
+    assert uni_net > ato_net
+    assert len(res.treatment_matrix_summary) == 3

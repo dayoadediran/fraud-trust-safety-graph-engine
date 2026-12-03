@@ -23,11 +23,13 @@ sys.path.insert(0, str(ROOT / "src"))
 from fraud_engine.adversarial_ring_graph import run_adversarial_ring_benchmark
 from fraud_engine.cms_fwa_pipeline import run_cms_fwa_empirical_suite
 from fraud_engine.contextual_bandit import run_adaptive_friction_bandit_benchmark
+from fraud_engine.first_party_fraud import run_first_party_fraud_benchmark
 from fraud_engine.reporting import (
     plot_adversarial_ring_comparison,
     plot_cms_scale_and_statutes,
     plot_cms_siu_capture_curves,
     plot_contextual_bandit_friction,
+    plot_first_party_fraud_strategy,
 )
 
 
@@ -63,6 +65,26 @@ def main() -> None:
         "n_accounts_simulated": args.n_accounts,
         "graph_vs_tabular": ring_res.comparison_table.to_dict(orient="records"),
         "bandit_policies": bandit_res.policy_summary.to_dict(orient="records"),
+    }
+
+    # Track C: Simulated First-Party Fraud, Bust-Out & Friendly-Fraud Bank Strategy
+    print("\n[2/3] Running Track C: First-Party Fraud, Credit Bust-Out & Friendly-Fraud Strategy...")
+    fp_res = run_first_party_fraud_benchmark(n_accounts=24000, seed=42)
+    fp_res.model_summary.to_csv(tables_dir / "first_party_model_comparison.csv", index=False)
+    fp_res.typology_recall.to_csv(tables_dir / "first_party_typology_recall.csv", index=False)
+    fp_res.treatment_matrix_summary.to_csv(tables_dir / "first_party_treatment_matrix.csv", index=False)
+    print("  -> Legacy ATO-Only vs Unified First-Party + Third-Party Strategy (1.0% FP Cap):")
+    print(fp_res.model_summary.to_string(index=False))
+    print("\n  -> Recall Breakdown by Fraud Typology:")
+    print(fp_res.typology_recall.to_string(index=False))
+    print("\n  -> Targeted Bank Treatment Matrix:")
+    print(fp_res.treatment_matrix_summary.to_string(index=False))
+
+    summary["first_party_fraud_track"] = {
+        "n_accounts_simulated": 24000,
+        "model_summary": fp_res.model_summary.to_dict(orient="records"),
+        "typology_recall": fp_res.typology_recall.to_dict(orient="records"),
+        "treatment_matrix": fp_res.treatment_matrix_summary.to_dict(orient="records"),
     }
 
     # Track A: Real ~51M-Row CMS Medicare Part D + HHS OIG LEIE Federal Exclusions
@@ -114,6 +136,11 @@ def main() -> None:
             bandit_res.policy_summary,
             bandit_res.cumulative_value_curves,
             charts_dir / "04_contextual_bandit_adaptive_friction.png",
+        )
+        plot_first_party_fraud_strategy(
+            fp_res.typology_recall,
+            fp_res.treatment_matrix_summary,
+            charts_dir / "05_first_party_bustout_and_friendly_fraud.png",
         )
         if cms_res is not None:
             plot_cms_scale_and_statutes(

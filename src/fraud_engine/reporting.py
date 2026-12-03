@@ -237,3 +237,72 @@ def plot_contextual_bandit_friction(
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, bbox_inches="tight")
     plt.close(fig)
+
+
+
+def plot_first_party_fraud_strategy(
+    typology_df: pd.DataFrame,
+    treatment_df: pd.DataFrame,
+    out_path: Path,
+) -> None:
+    """Two-panel chart: Legacy ATO vs Unified First-Party Recall by Typology & Treatment Matrix."""
+    fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.2), dpi=180)
+
+    # Panel A: Recall by Fraud Typology at 1.0% False-Positive Cap
+    ax = axes[0]
+    order = ["third_party_ato", "credit_bust_out", "friendly_fraud", "sleeper_synthetic"]
+    labels = ["Third-Party\nATO", "Credit\nBust-Out", "Friendly Fraud\n(Disputes)", "Sleeper\nSynthetic"]
+    ato_sub = typology_df[typology_df["model"] == "Legacy_Third_Party_ATO_Model"].set_index("typology")
+    uni_sub = typology_df[typology_df["model"] == "Unified_First_And_Third_Party_Model"].set_index("typology")
+
+    x = np.arange(len(order))
+    w = 0.36
+    b1 = ax.bar(x - w / 2, [ato_sub.loc[k, "recall_at_1pct_fpr_pct"] for k in order], width=w, color="#94A3B8", label="Legacy Third-Party ATO Only")
+    b2 = ax.bar(x + w / 2, [uni_sub.loc[k, "recall_at_1pct_fpr_pct"] for k in order], width=w, color="#38BDF8", label="Unified First + Third Party")
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=9.2)
+    ax.set_ylim(0, 118)
+    ax.set_ylabel("Recall at 1.0% False-Positive Cap (%)")
+    ax.set_title("A. First-Party vs Third-Party Recall (Simulated Card Cohort)")
+    ax.grid(axis="y", linestyle="--")
+    ax.legend(frameon=True, facecolor="#0F172A", edgecolor="#334155", fontsize=8.5, loc="upper right")
+    for bars in (b1, b2):
+        for b in bars:
+            ax.text(
+                b.get_x() + b.get_width() / 2,
+                b.get_height() + 2.2,
+                f"{b.get_height():.1f}%",
+                ha="center",
+                fontsize=8.3,
+                fontweight="bold",
+            )
+
+    # Panel B: Targeted Bank Treatment Matrix Net Dollars Saved
+    ax2 = axes[1]
+    t_labels = [
+        "Hard Decline /\nCard Reissue\n(ATO)",
+        "Credit Freeze /\nACH Float Hold\n(Bust-Out)",
+        "Automated Dispute\nRepresentment\n(Friendly Fraud)",
+    ]
+    vals_k = treatment_df["net_value_usd"].to_numpy() / 1e3
+    fps = treatment_df["false_positives"].to_numpy()
+    tps = treatment_df["true_fraud_caught"].to_numpy()
+    bars2 = ax2.bar(t_labels, vals_k, width=0.52, color=["#FB7185", "#34D399", "#F59E0B"])
+    ax2.set_ylim(0, float(vals_k.max()) * 1.32)
+    ax2.set_ylabel("Net Dollar Value Saved ($ Thousands)")
+    ax2.set_title("B. Targeted Bank Treatment Matrix (OOT Net Value)")
+    ax2.grid(axis="y", linestyle="--")
+    for b, tp_n, fp_n in zip(bars2, tps, fps):
+        ax2.text(
+            b.get_x() + b.get_width() / 2,
+            b.get_height() + float(vals_k.max()) * 0.03,
+            f"${b.get_height():.1f}k\n({int(tp_n)} TP / {int(fp_n)} FP)",
+            ha="center",
+            fontsize=8.4,
+            fontweight="bold",
+        )
+
+    fig.tight_layout(pad=2.0)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, bbox_inches="tight")
+    plt.close(fig)

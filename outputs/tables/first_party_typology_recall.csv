@@ -1,0 +1,9 @@
+model,typology,n_cases_oot,recall_at_1pct_fpr_pct,dollars_saved_usd
+Legacy_Third_Party_ATO_Model,third_party_ato,90,83.33,94185.0
+Legacy_Third_Party_ATO_Model,credit_bust_out,66,0.0,0.0
+Legacy_Third_Party_ATO_Model,friendly_fraud,78,0.0,0.0
+Legacy_Third_Party_ATO_Model,sleeper_synthetic,30,0.0,0.0
+Unified_First_And_Third_Party_Model,third_party_ato,90,64.44,72534.0
+Unified_First_And_Third_Party_Model,credit_bust_out,66,90.91,347704.0
+Unified_First_And_Third_Party_Model,friendly_fraud,78,46.15,28796.0
+Unified_First_And_Third_Party_Model,sleeper_synthetic,30,80.0,114077.0

@@ -1,0 +1,3 @@
+model,roc_auc,pr_auc,overall_recall_at_1pct_fpr_pct,first_party_recall_at_1pct_fpr_pct,honest_stressed_fp_rate_pct,fraud_dollars_saved_usd,fp_insult_cost_usd,net_value_usd
+Legacy_Third_Party_ATO_Model,0.8194,0.2647,28.41,0.0,0.0,94185.0,7990.0,86195.0
+Unified_First_And_Third_Party_Model,0.9863,0.7497,67.42,68.97,0.6,563110.0,7990.0,555120.0
