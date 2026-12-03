@@ -1,0 +1,4 @@
+policy,total_net_value_usd,regime2_post_drift_value_usd,legit_insult_rate_pct,step_up_share_pct,hard_block_share_pct
+1_Static_Single_Threshold_Block,22189.0,9775.0,0.07,0.0,4.39
+2_Static_Two_Threshold_MFA,15655.0,3365.0,0.03,1.34,3.49
+3_Online_LinUCB_Contextual_Bandit,20669.0,7526.0,0.93,6.76,4.03

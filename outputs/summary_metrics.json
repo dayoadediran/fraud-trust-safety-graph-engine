@@ -1,0 +1,353 @@
+{
+  "adversarial_ring_and_bandit_track": {
+    "n_accounts_simulated": 18000,
+    "graph_vs_tabular": [
+      {
+        "model": "Tabular_Only_GBDT",
+        "roc_auc": 0.8923,
+        "pr_auc": 0.572,
+        "recall_at_1pct_fpr_pct": 46.01,
+        "stealth_ring_recall_pct": 12.05,
+        "solo_ato_recall_pct": 97.27,
+        "fraud_dollars_saved_usd": 104934.0,
+        "fp_insult_cost_usd": 2655.0,
+        "net_value_usd": 102279.0
+      },
+      {
+        "model": "Heterogeneous_Graph_GBDT",
+        "roc_auc": 0.9969,
+        "pr_auc": 0.9836,
+        "recall_at_1pct_fpr_pct": 97.83,
+        "stealth_ring_recall_pct": 96.99,
+        "solo_ato_recall_pct": 99.09,
+        "fraud_dollars_saved_usd": 156079.0,
+        "fp_insult_cost_usd": 2655.0,
+        "net_value_usd": 153424.0
+      }
+    ],
+    "bandit_policies": [
+      {
+        "policy": "1_Static_Single_Threshold_Block",
+        "total_net_value_usd": 22189.0,
+        "regime2_post_drift_value_usd": 9775.0,
+        "legit_insult_rate_pct": 0.07,
+        "step_up_share_pct": 0.0,
+        "hard_block_share_pct": 4.39
+      },
+      {
+        "policy": "2_Static_Two_Threshold_MFA",
+        "total_net_value_usd": 15655.0,
+        "regime2_post_drift_value_usd": 3365.0,
+        "legit_insult_rate_pct": 0.03,
+        "step_up_share_pct": 1.34,
+        "hard_block_share_pct": 3.49
+      },
+      {
+        "policy": "3_Online_LinUCB_Contextual_Bandit",
+        "total_net_value_usd": 20669.0,
+        "regime2_post_drift_value_usd": 7526.0,
+        "legit_insult_rate_pct": 0.93,
+        "step_up_share_pct": 6.76,
+        "hard_block_share_pct": 4.03
+      }
+    ]
+  },
+  "cms_real_track": {
+    "total_cms_rows_queried": 51101383,
+    "total_leie_npis": 8844,
+    "train_providers_2021": 456484,
+    "train_positives_2021": 380,
+    "oot_test_providers_2022_unseen_npi": 199525,
+    "oot_test_positives_2023_2026": 123,
+    "scale_and_lag": [
+      {
+        "billing_year": 2021,
+        "total_provider_drug_rows": 25231862.0,
+        "unique_prescribers": 1017417,
+        "total_claims_millions": 1291.28,
+        "total_medicare_spend_billions": 164.23,
+        "future_oig_excluded_providers": 759.0,
+        "future_exclusion_rate_bps": 7.46,
+        "future_excluded_spend_mm": 193.87,
+        "avg_detection_lag_years": 3.31,
+        "pct_caught_2plus_years_later": 88.1
+      },
+      {
+        "billing_year": 2022,
+        "total_provider_drug_rows": 25869521.0,
+        "unique_prescribers": 1057566,
+        "total_claims_millions": 1327.73,
+        "total_medicare_spend_billions": 183.16,
+        "future_oig_excluded_providers": 557.0,
+        "future_exclusion_rate_bps": 5.27,
+        "future_excluded_spend_mm": 133.5,
+        "avg_detection_lag_years": 2.76,
+        "pct_caught_2plus_years_later": 85.3
+      }
+    ],
+    "statutes": [
+      {
+        "excl_type": "1128b4",
+        "statute_description": "State License Revocation / Suspension",
+        "excluded_active_prescribers": 330,
+        "pre_exclusion_medicare_spend_mm": 90.11,
+        "avg_spend_per_provider_k": 273.1,
+        "avg_controlled_drug_share_pct": 14.13
+      },
+      {
+        "excl_type": "1128a1",
+        "statute_description": "Program-Related Fraud Conviction (Medicare/Medicaid)",
+        "excluded_active_prescribers": 242,
+        "pre_exclusion_medicare_spend_mm": 150.41,
+        "avg_spend_per_provider_k": 621.5,
+        "avg_controlled_drug_share_pct": 10.5
+      },
+      {
+        "excl_type": "1128a4",
+        "statute_description": "Controlled Substance Felony Conviction",
+        "excluded_active_prescribers": 109,
+        "pre_exclusion_medicare_spend_mm": 33.04,
+        "avg_spend_per_provider_k": 303.1,
+        "avg_controlled_drug_share_pct": 16.3
+      },
+      {
+        "excl_type": "1128a3",
+        "statute_description": "Felony Healthcare Fraud Conviction",
+        "excluded_active_prescribers": 54,
+        "pre_exclusion_medicare_spend_mm": 19.53,
+        "avg_spend_per_provider_k": 361.6,
+        "avg_controlled_drug_share_pct": 13.92
+      },
+      {
+        "excl_type": "1128a2",
+        "statute_description": "Patient Abuse or Neglect Conviction",
+        "excluded_active_prescribers": 27,
+        "pre_exclusion_medicare_spend_mm": 27.99,
+        "avg_spend_per_provider_k": 1036.5,
+        "avg_controlled_drug_share_pct": 12.87
+      },
+      {
+        "excl_type": "1128b7",
+        "statute_description": "Other Federal Exclusion Statute",
+        "excluded_active_prescribers": 11,
+        "pre_exclusion_medicare_spend_mm": 3.07,
+        "avg_spend_per_provider_k": 278.8,
+        "avg_controlled_drug_share_pct": 15.5
+      },
+      {
+        "excl_type": "1128b1",
+        "statute_description": "Misdemeanor Healthcare Fraud",
+        "excluded_active_prescribers": 9,
+        "pre_exclusion_medicare_spend_mm": 6.6,
+        "avg_spend_per_provider_k": 733.5,
+        "avg_controlled_drug_share_pct": 3.16
+      },
+      {
+        "excl_type": "1128b3",
+        "statute_description": "Other Federal Exclusion Statute",
+        "excluded_active_prescribers": 3,
+        "pre_exclusion_medicare_spend_mm": 0.69,
+        "avg_spend_per_provider_k": 228.5,
+        "avg_controlled_drug_share_pct": 25.6
+      },
+      {
+        "excl_type": "1128b6",
+        "statute_description": "Other Federal Exclusion Statute",
+        "excluded_active_prescribers": 2,
+        "pre_exclusion_medicare_spend_mm": 0.31,
+        "avg_spend_per_provider_k": 154.0,
+        "avg_controlled_drug_share_pct": 55.75
+      },
+      {
+        "excl_type": "BRCH SA",
+        "statute_description": "Other Federal Exclusion Statute",
+        "excluded_active_prescribers": 1,
+        "pre_exclusion_medicare_spend_mm": 1.94,
+        "avg_spend_per_provider_k": 1936.6,
+        "avg_controlled_drug_share_pct": 18.03
+      }
+    ],
+    "tabular_ranking": {
+      "roc_auc": 0.7514,
+      "pr_auc": 0.00313,
+      "pr_auc_lift_vs_base": 5.07
+    },
+    "graph_ranking": {
+      "roc_auc": 0.7524,
+      "pr_auc": 0.00415,
+      "pr_auc_lift_vs_base": 6.74
+    },
+    "pu_calibration": {
+      "c_hat_observability": 0.02,
+      "observed_prevalence_pct": 0.0716,
+      "implied_true_prevalence_pct": 3.578
+    },
+    "siu_curves": [
+      {
+        "model": "Tabular_Billing_Only",
+        "review_capacity_pct": 0.25,
+        "accounts_reviewed": 499,
+        "fraudsters_caught": 6,
+        "recall_pct": 4.88,
+        "precision_pct": 1.202,
+        "lift_over_random": 19.5,
+        "fraud_exposure_captured_mm": 4.02,
+        "fraud_exposure_share_pct": 9.24
+      },
+      {
+        "model": "Tabular_Billing_Only",
+        "review_capacity_pct": 0.5,
+        "accounts_reviewed": 998,
+        "fraudsters_caught": 8,
+        "recall_pct": 6.5,
+        "precision_pct": 0.802,
+        "lift_over_random": 13.0,
+        "fraud_exposure_captured_mm": 4.1,
+        "fraud_exposure_share_pct": 9.41
+      },
+      {
+        "model": "Tabular_Billing_Only",
+        "review_capacity_pct": 1.0,
+        "accounts_reviewed": 1996,
+        "fraudsters_caught": 9,
+        "recall_pct": 7.32,
+        "precision_pct": 0.451,
+        "lift_over_random": 7.31,
+        "fraud_exposure_captured_mm": 4.14,
+        "fraud_exposure_share_pct": 9.5
+      },
+      {
+        "model": "Tabular_Billing_Only",
+        "review_capacity_pct": 2.0,
+        "accounts_reviewed": 3991,
+        "fraudsters_caught": 20,
+        "recall_pct": 16.26,
+        "precision_pct": 0.501,
+        "lift_over_random": 8.13,
+        "fraud_exposure_captured_mm": 7.71,
+        "fraud_exposure_share_pct": 17.71
+      },
+      {
+        "model": "Tabular_Billing_Only",
+        "review_capacity_pct": 5.0,
+        "accounts_reviewed": 9977,
+        "fraudsters_caught": 35,
+        "recall_pct": 28.46,
+        "precision_pct": 0.351,
+        "lift_over_random": 5.69,
+        "fraud_exposure_captured_mm": 21.47,
+        "fraud_exposure_share_pct": 49.31
+      },
+      {
+        "model": "Graph_And_Peer_Augmented",
+        "review_capacity_pct": 0.25,
+        "accounts_reviewed": 499,
+        "fraudsters_caught": 7,
+        "recall_pct": 5.69,
+        "precision_pct": 1.403,
+        "lift_over_random": 22.76,
+        "fraud_exposure_captured_mm": 4.06,
+        "fraud_exposure_share_pct": 9.33
+      },
+      {
+        "model": "Graph_And_Peer_Augmented",
+        "review_capacity_pct": 0.5,
+        "accounts_reviewed": 998,
+        "fraudsters_caught": 12,
+        "recall_pct": 9.76,
+        "precision_pct": 1.202,
+        "lift_over_random": 19.5,
+        "fraud_exposure_captured_mm": 5.79,
+        "fraud_exposure_share_pct": 13.31
+      },
+      {
+        "model": "Graph_And_Peer_Augmented",
+        "review_capacity_pct": 1.0,
+        "accounts_reviewed": 1996,
+        "fraudsters_caught": 19,
+        "recall_pct": 15.45,
+        "precision_pct": 0.952,
+        "lift_over_random": 15.44,
+        "fraud_exposure_captured_mm": 6.3,
+        "fraud_exposure_share_pct": 14.47
+      },
+      {
+        "model": "Graph_And_Peer_Augmented",
+        "review_capacity_pct": 2.0,
+        "accounts_reviewed": 3991,
+        "fraudsters_caught": 23,
+        "recall_pct": 18.7,
+        "precision_pct": 0.576,
+        "lift_over_random": 9.35,
+        "fraud_exposure_captured_mm": 8.45,
+        "fraud_exposure_share_pct": 19.41
+      },
+      {
+        "model": "Graph_And_Peer_Augmented",
+        "review_capacity_pct": 5.0,
+        "accounts_reviewed": 9977,
+        "fraudsters_caught": 41,
+        "recall_pct": 33.33,
+        "precision_pct": 0.411,
+        "lift_over_random": 6.67,
+        "fraud_exposure_captured_mm": 21.89,
+        "fraud_exposure_share_pct": 50.28
+      },
+      {
+        "model": "Graph_Expected_Dollar_Triage",
+        "review_capacity_pct": 0.25,
+        "accounts_reviewed": 499,
+        "fraudsters_caught": 6,
+        "recall_pct": 4.88,
+        "precision_pct": 1.202,
+        "lift_over_random": 19.5,
+        "fraud_exposure_captured_mm": 17.48,
+        "fraud_exposure_share_pct": 40.16
+      },
+      {
+        "model": "Graph_Expected_Dollar_Triage",
+        "review_capacity_pct": 0.5,
+        "accounts_reviewed": 998,
+        "fraudsters_caught": 7,
+        "recall_pct": 5.69,
+        "precision_pct": 0.701,
+        "lift_over_random": 11.38,
+        "fraud_exposure_captured_mm": 17.79,
+        "fraud_exposure_share_pct": 40.86
+      },
+      {
+        "model": "Graph_Expected_Dollar_Triage",
+        "review_capacity_pct": 1.0,
+        "accounts_reviewed": 1996,
+        "fraudsters_caught": 8,
+        "recall_pct": 6.5,
+        "precision_pct": 0.401,
+        "lift_over_random": 6.5,
+        "fraud_exposure_captured_mm": 19.61,
+        "fraud_exposure_share_pct": 45.04
+      },
+      {
+        "model": "Graph_Expected_Dollar_Triage",
+        "review_capacity_pct": 2.0,
+        "accounts_reviewed": 3991,
+        "fraudsters_caught": 14,
+        "recall_pct": 11.38,
+        "precision_pct": 0.351,
+        "lift_over_random": 5.69,
+        "fraud_exposure_captured_mm": 28.3,
+        "fraud_exposure_share_pct": 65.01
+      },
+      {
+        "model": "Graph_Expected_Dollar_Triage",
+        "review_capacity_pct": 5.0,
+        "accounts_reviewed": 9977,
+        "fraudsters_caught": 28,
+        "recall_pct": 22.76,
+        "precision_pct": 0.281,
+        "lift_over_random": 4.55,
+        "fraud_exposure_captured_mm": 32.34,
+        "fraud_exposure_share_pct": 74.29
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+excl_type,statute_description,excluded_active_prescribers,pre_exclusion_medicare_spend_mm,avg_spend_per_provider_k,avg_controlled_drug_share_pct
+1128b4,State License Revocation / Suspension,330,90.11,273.1,14.13
+1128a1,Program-Related Fraud Conviction (Medicare/Medicaid),242,150.41,621.5,10.5
+1128a4,Controlled Substance Felony Conviction,109,33.04,303.1,16.3
+1128a3,Felony Healthcare Fraud Conviction,54,19.53,361.6,13.92
+1128a2,Patient Abuse or Neglect Conviction,27,27.99,1036.5,12.87
+1128b7,Other Federal Exclusion Statute,11,3.07,278.8,15.5
+1128b1,Misdemeanor Healthcare Fraud,9,6.6,733.5,3.16
+1128b3,Other Federal Exclusion Statute,3,0.69,228.5,25.6
+1128b6,Other Federal Exclusion Statute,2,0.31,154.0,55.75
+BRCH SA,Other Federal Exclusion Statute,1,1.94,1936.6,18.03

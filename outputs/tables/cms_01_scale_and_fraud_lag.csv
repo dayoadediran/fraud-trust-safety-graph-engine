@@ -1,0 +1,3 @@
+billing_year,total_provider_drug_rows,unique_prescribers,total_claims_millions,total_medicare_spend_billions,future_oig_excluded_providers,future_exclusion_rate_bps,future_excluded_spend_mm,avg_detection_lag_years,pct_caught_2plus_years_later
+2021,25231862.0,1017417,1291.28,164.23,759.0,7.46,193.87,3.31,88.1
+2022,25869521.0,1057566,1327.73,183.16,557.0,5.27,133.5,2.76,85.3

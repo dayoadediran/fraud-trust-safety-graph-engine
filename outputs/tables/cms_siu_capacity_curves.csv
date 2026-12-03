@@ -1,0 +1,16 @@
+model,review_capacity_pct,accounts_reviewed,fraudsters_caught,recall_pct,precision_pct,lift_over_random,fraud_exposure_captured_mm,fraud_exposure_share_pct
+Tabular_Billing_Only,0.25,499,6,4.88,1.202,19.5,4.02,9.24
+Tabular_Billing_Only,0.5,998,8,6.5,0.802,13.0,4.1,9.41
+Tabular_Billing_Only,1.0,1996,9,7.32,0.451,7.31,4.14,9.5
+Tabular_Billing_Only,2.0,3991,20,16.26,0.501,8.13,7.71,17.71
+Tabular_Billing_Only,5.0,9977,35,28.46,0.351,5.69,21.47,49.31
+Graph_And_Peer_Augmented,0.25,499,7,5.69,1.403,22.76,4.06,9.33
+Graph_And_Peer_Augmented,0.5,998,12,9.76,1.202,19.5,5.79,13.31
+Graph_And_Peer_Augmented,1.0,1996,19,15.45,0.952,15.44,6.3,14.47
+Graph_And_Peer_Augmented,2.0,3991,23,18.7,0.576,9.35,8.45,19.41
+Graph_And_Peer_Augmented,5.0,9977,41,33.33,0.411,6.67,21.89,50.28
+Graph_Expected_Dollar_Triage,0.25,499,6,4.88,1.202,19.5,17.48,40.16
+Graph_Expected_Dollar_Triage,0.5,998,7,5.69,0.701,11.38,17.79,40.86
+Graph_Expected_Dollar_Triage,1.0,1996,8,6.5,0.401,6.5,19.61,45.04
+Graph_Expected_Dollar_Triage,2.0,3991,14,11.38,0.351,5.69,28.3,65.01
+Graph_Expected_Dollar_Triage,5.0,9977,28,22.76,0.281,4.55,32.34,74.29

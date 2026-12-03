@@ -1,0 +1,3 @@
+model,roc_auc,pr_auc,recall_at_1pct_fpr_pct,stealth_ring_recall_pct,solo_ato_recall_pct,fraud_dollars_saved_usd,fp_insult_cost_usd,net_value_usd
+Tabular_Only_GBDT,0.8923,0.572,46.01,12.05,97.27,104934.0,2655.0,102279.0
+Heterogeneous_Graph_GBDT,0.9969,0.9836,97.83,96.99,99.09,156079.0,2655.0,153424.0

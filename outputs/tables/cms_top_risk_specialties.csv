@@ -1,0 +1,11 @@
+specialty,providers,future_excluded,total_spend_mm,mean_risk_score,excl_rate_bps
+Psychiatry & Neurology,1729,5,132.58,0.0603,28.92
+Emergency Medicine,5806,10,148.45,0.0419,17.22
+Family Practice,23781,32,6159.22,0.0645,13.46
+Psychiatry,4536,6,988.42,0.0782,13.23
+Endocrinology,1590,2,1903.38,0.028,12.58
+Podiatry,2695,3,45.75,0.0519,11.13
+Otolaryngology,1861,2,55.88,0.0414,10.75
+Internal Medicine,21101,20,7236.24,0.0548,9.48
+Dentist,12414,7,9.66,0.04,5.64
+General Surgery,2078,1,41.59,0.0379,4.81
